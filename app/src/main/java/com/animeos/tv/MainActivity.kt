@@ -118,7 +118,14 @@ fun AnimeOSApp() {
     val date = now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
 
     Box(Modifier.fillMaxSize().background(Color(0xFF080B14))) {
-        AnimatedContent(targetState = current, transitionSpec = { tween(900) }, label = "wallpaper") { item ->
+        AnimatedContent(
+    targetState = current,
+    transitionSpec = {
+        fadeIn(animationSpec = tween(900)) togetherWith
+            fadeOut(animationSpec = tween(900))
+    },
+    label = "wallpaper"
+) { item ->
             Box(Modifier.fillMaxSize().background(Brush.linearGradient(item.colors + listOf(Color(0xFF080B14))))) {
                 // A soft cinematic glow and lower vignette keep text legible on TV.
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
